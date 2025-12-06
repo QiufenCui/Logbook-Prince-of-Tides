@@ -1,0 +1,5 @@
+{
+  "name": "Logbook",
+  "description": "A digital logbook for tracking Skipper Restricted Limits (SRL) sea service hours towards the 200-hour requirement, featuring supervisor validation and evidence management.",
+  "requestFramePermissions": []
+}
