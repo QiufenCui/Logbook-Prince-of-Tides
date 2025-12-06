@@ -1,17 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 
-const getClient = () => {
-  const apiKey = process.env.API_KEY;
-  if (!apiKey) {
-    console.warn("API Key not found");
-    return null;
-  }
-  return new GoogleGenAI({ apiKey });
-};
-
 export const analyzeLogEntry = async (details: string, vessel: string, hours: number): Promise<string> => {
-  const client = getClient();
-  if (!client) return "AI service unavailable (Missing API Key).";
+  // Guidelines: Use process.env.API_KEY directly.
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
   try {
     const prompt = `
@@ -30,7 +21,7 @@ export const analyzeLogEntry = async (details: string, vessel: string, hours: nu
       Keep the response concise (max 3 sentences).
     `;
 
-    const response = await client.models.generateContent({
+    const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash',
       contents: prompt,
     });
